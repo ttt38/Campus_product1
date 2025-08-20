@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!--告诉UserMapper为哪个接口文件提供服务-->
+<mapper namespace="com.dz.campus_product_backend.dao.ProductMapper">
+    <!--实体类中的名称和数据库中的名称不匹配时需要映射-->
+    <resultMap id="productResultMap" type="Product">
+        <id column="id" property="id" jdbcType="BIGINT"/>
+        <result column="name" property="name" jdbcType="VARCHAR"/>
+        <result column="detail" property="detail" jdbcType="LONGVARCHAR"/>
+        <result column="cover_list" property="cover_list" jdbcType="LONGVARCHAR"/>
+        <result column="old_level" property="old_level" jdbcType="BIGINT"/>
+        <result column="category_id" property="category_id" jdbcType="BIGINT"/>
+        <result column="user_id" property="user_id" jdbcType="BIGINT"/>
+        <result column="inventory" property="inventory" jdbcType="BIGINT"/>
+        <result column="price" property="price" jdbcType="DECIMAL"/>
+        <result column="is_bargain" property="is_bargain" jdbcType="TINYINT"/>
+        <result column="create_time" property="create_time" jdbcType="TIMESTAMP"/>
+
+    </resultMap>
+    <insert id="insertProduct" parameterType="Product">
+        insert into product (name, detail,cover_list,old_level,category_id,user_id,inventory,price,is_bargain,create_time)
+        values (#{name}, #{detail}, #{cover_list}, #{old_level}, #{category_id}, #{user_id}, #{inventory}, #{price}, #{is_bargain}, #{create_time})
+    </insert>
+
+</mapper>
